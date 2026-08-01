@@ -4,6 +4,7 @@ import { Home } from './pages/Home'
 import { Products } from './pages/Products'
 import { Wishlist } from './pages/Wishlist'
 import { Account } from './pages/Account'
+import { Contact } from './pages/Contact'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route path="/products" element={<Products />} />
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/account" element={<Account />} />
+          <Route path="/contact" element={<Contact />} />
         </Routes>
       </SiteShell>
     </BrowserRouter>

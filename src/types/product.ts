@@ -5,6 +5,9 @@ export type Product = {
   salePrice?: number
   images: string[]
   category: string
+  clothType: string
+  brand: string
+  quality: 'Premium' | 'Standard'
   moodTags: string[]
   sizes: string[]
   colors: { name: string; hex: string }[]

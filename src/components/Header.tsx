@@ -1,24 +1,41 @@
-import { Link } from 'react-router-dom'
-import { Heart, ShoppingBag, Search } from 'lucide-react'
+import { Link, NavLink } from 'react-router-dom'
+import { Heart, MapPin, Search, ShoppingBag } from 'lucide-react'
+
+const navItems = [
+  { to: '/products', label: 'Shop' },
+  { to: '/wishlist', label: 'Wishlist' },
+  { to: '/contact', label: 'Contact' },
+  { to: '/account', label: 'Account' },
+]
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-neutral-200 bg-white/95 backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="text-lg font-display text-neutral-900">
-          LUME
-        </Link>
-        <div className="hidden items-center gap-6 md:flex">
-          <Link to="/products" className="text-sm font-medium text-neutral-700 transition hover:text-neutral-900">
-            Shop
+    <header className="sticky top-0 z-30 border-b border-neutral-200/80 bg-white/90 backdrop-blur-xl">
+      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-3">
+          <Link to="/" className="text-lg font-semibold tracking-[0.2em] text-neutral-900">
+            CIDER
           </Link>
-          <Link to="/wishlist" className="text-sm font-medium text-neutral-700 transition hover:text-neutral-900">
-            Wishlist
-          </Link>
-          <Link to="/account" className="text-sm font-medium text-neutral-700 transition hover:text-neutral-900">
-            Account
-          </Link>
+          <span className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-xs font-medium text-neutral-700 sm:inline-flex">
+            <MapPin className="h-3.5 w-3.5" />
+            Addis Ababa, Ethiopia
+          </span>
         </div>
+
+        <nav className="hidden items-center gap-6 md:flex">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `text-sm font-medium transition ${isActive ? 'text-neutral-950' : 'text-neutral-700 hover:text-neutral-950'}`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
         <div className="flex items-center gap-3">
           <button
             type="button"

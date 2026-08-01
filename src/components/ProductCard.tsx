@@ -1,11 +1,15 @@
+import { useState } from 'react'
 import type { Product } from '../types/product'
 import { motion } from 'framer-motion'
+import { Eye, Sparkles } from 'lucide-react'
 
 type ProductCardProps = {
   product: Product
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+  const [showPrice, setShowPrice] = useState(false)
+
   return (
     <motion.article
       layout
@@ -15,7 +19,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <img src={product.images[0]} alt={product.name} className="h-72 w-full object-cover transition duration-500 group-hover:scale-105" />
         {product.salePrice ? (
           <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
-            Sale
+            Limited offer
           </span>
         ) : null}
       </div>
@@ -25,15 +29,31 @@ export function ProductCard({ product }: ProductCardProps) {
           <span className="text-sm text-neutral-500">{product.category}</span>
         </div>
         <p className="text-sm text-neutral-600">{product.moodTags.join(' • ')}</p>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900">
-            <span>${product.salePrice ?? product.price}</span>
-            {product.salePrice ? <span className="text-sm text-neutral-500 line-through">${product.price}</span> : null}
+        <div className="flex min-h-10 items-center justify-between gap-3">
+          <div className="flex flex-col gap-1 text-sm font-semibold text-neutral-900">
+            {showPrice ? (
+              <div className="flex items-center gap-2">
+                <span>{product.salePrice ?? product.price} ETB</span>
+                {product.salePrice ? <span className="text-sm text-neutral-500 line-through">{product.price} ETB</span> : null}
+              </div>
+            ) : (
+              <span className="text-sm font-medium text-amber-600">Price available on request</span>
+            )}
+            <span className="text-xs font-medium uppercase tracking-[0.22em] text-neutral-500">{product.brand} • {product.quality}</span>
           </div>
-          <button className="rounded-2xl bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#a08cf5] focus:outline-none focus:ring-2 focus:ring-brand/40">
-            Add
+          <button
+            type="button"
+            onClick={() => setShowPrice((value) => !value)}
+            className="inline-flex items-center gap-2 rounded-2xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm font-semibold text-neutral-800 transition hover:border-neutral-300 hover:bg-white"
+          >
+            <Eye className="h-4 w-4" />
+            {showPrice ? 'Hide' : 'Reveal'}
           </button>
         </div>
+        <button className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#a08cf5]">
+          <Sparkles className="h-4 w-4" />
+          Reserve this look
+        </button>
       </div>
     </motion.article>
   )
