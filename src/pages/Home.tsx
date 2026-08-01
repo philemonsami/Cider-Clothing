@@ -14,9 +14,9 @@ const highlights = [
 export function Home() {
   return (
     <div className="space-y-10">
-      <section className="relative overflow-hidden rounded-[2rem] border border-white/20 bg-neutral-950 shadow-[0_32px_90px_rgba(0,0,0,0.26)]">
+      <section className="relative min-h-[78vh] overflow-hidden rounded-[2rem] border border-white/15 bg-neutral-950 shadow-[0_32px_90px_rgba(0,0,0,0.28)]">
         <video
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover scale-105"
           autoPlay
           loop
           muted
@@ -25,48 +25,43 @@ export function Home() {
         >
           <source src="/ssstik.io_@_cider_brand_1785609177032.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.18),_transparent_35%),linear-gradient(120deg,_rgba(16,16,16,0.86),_rgba(16,16,16,0.55))]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,92,138,0.28),transparent_40%),linear-gradient(115deg,rgba(10,10,12,0.88)_0%,rgba(10,10,12,0.45)_55%,rgba(10,10,12,0.7)_100%)]" />
 
-        <div className="relative grid gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1.1fr_0.9fr] lg:px-12 lg:py-16">
-          <div className="max-w-2xl space-y-6 text-white">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-semibold uppercase tracking-[0.24em] text-white/90">
+        <div className="relative flex min-h-[78vh] flex-col justify-end gap-8 px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <motion.div
+            className="max-w-3xl space-y-6 text-white"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+          >
+            <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.32em] text-accent">
               <Sparkles className="h-4 w-4" />
-              Cider Clothing Store • Ethiopia
+              Ethiopia
             </p>
-            <h1 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-              Curated fashion that feels bold, elevated, and made for the city.
+            <h1 className="font-display text-5xl font-bold tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+              CIDER
             </h1>
-            <p className="max-w-xl text-base leading-8 text-white/80 sm:text-lg">
-              Discover statement pieces, effortless essentials, and personalized styling from our Ethiopian fashion destination in Addis Ababa.
+            <p className="max-w-xl text-lg font-medium leading-8 text-white/90 sm:text-xl">
+              Curated fashion that feels bold, elevated, and made for the city.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <p className="max-w-xl text-base leading-8 text-white/70">
+              Statement pieces, effortless essentials, and personalized styling from our Addis Ababa destination.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 rounded-2xl bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#ff4a75]"
+                className="inline-flex items-center gap-2 rounded-2xl bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_40px_rgba(255,92,138,0.45)] transition hover:bg-[#ff4a75]"
               >
                 Explore the collection
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
-                href="#story"
-                className="rounded-2xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+              <Link
+                to="/contact"
+                className="rounded-2xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
               >
-                Why customers love us
-              </a>
+                Find the store
+              </Link>
             </div>
-          </div>
-
-          <motion.div
-            className="grid gap-4 sm:grid-cols-2"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            {products.slice(0, 4).map((product) => (
-              <div key={product.id} className="relative overflow-hidden rounded-[1.5rem] border border-white/20 bg-white/10 backdrop-blur-md">
-                <img src={product.images[0]} alt={product.name} className="h-56 w-full object-cover" />
-              </div>
-            ))}
           </motion.div>
         </div>
       </section>
@@ -74,7 +69,7 @@ export function Home() {
       <section id="story" className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="rounded-[1.5rem] bg-white p-8 shadow-soft sm:p-10">
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">Why CIDER</p>
-          <h2 className="mt-3 text-3xl font-semibold text-neutral-950">A premium experience that feels personal from the first click.</h2>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.02em] text-neutral-950">A premium experience that feels personal from the first click.</h2>
           <p className="mt-4 max-w-2xl text-base leading-8 text-neutral-600">
             We blend bold fashion, warm customer care, and a seamless online journey so you can shop confidently, ask for styling support, and discover pieces that speak to your energy.
           </p>
@@ -87,16 +82,20 @@ export function Home() {
             ))}
           </div>
         </div>
-        <div className="rounded-[1.5rem] bg-gradient-to-br from-[#1f1f1f] via-[#252525] to-[#4b1d2d] p-8 text-white shadow-soft sm:p-10">
+        <div className="relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#1f1f1f] via-[#252525] to-[#4b1d2d] p-8 text-white shadow-soft sm:p-10">
+          <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-accent/30 blur-2xl" />
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-white/80">Visit us</p>
-          <h3 className="mt-3 text-2xl font-semibold">Located in Addis Ababa, Ethiopia</h3>
+          <h3 className="mt-3 font-display text-2xl font-semibold">Located in Addis Ababa, Ethiopia</h3>
           <p className="mt-4 text-sm leading-7 text-white/80">
             Stop by for styling sessions, personal fittings, and the latest arrivals curated for the city and beyond.
           </p>
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium">
-            <MapPin className="h-4 w-4" />
-            Bole / Meskel Square area
-          </div>
+          <Link
+            to="/contact"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium transition hover:bg-white/20"
+          >
+            <MapPin className="h-4 w-4 text-accent" />
+            Live map · Bole / Meskel Square
+          </Link>
         </div>
       </section>
 

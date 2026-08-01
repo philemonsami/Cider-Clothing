@@ -13,7 +13,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <motion.article
       layout
-      className="group overflow-hidden rounded-[1.5rem] border border-neutral-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+      className="group overflow-hidden rounded-[1.5rem] border border-neutral-200/80 bg-white/90 shadow-sm backdrop-blur-sm transition hover:-translate-y-1.5 hover:border-accent/25 hover:shadow-[0_24px_60px_rgba(255,92,138,0.12)]"
     >
       <div className="relative overflow-hidden bg-neutral-100">
         <img src={product.images[0]} alt={product.name} className="h-72 w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -50,7 +50,7 @@ export function ProductCard({ product }: ProductCardProps) {
             {showPrice ? 'Hide' : 'Reveal'}
           </button>
         </div>
-        <button className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#a08cf5]">
+        <button className="flex w-full items-center justify-center gap-2 rounded-2xl bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent">
           <Sparkles className="h-4 w-4" />
           Reserve this look
         </button>
