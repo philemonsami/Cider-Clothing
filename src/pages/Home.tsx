@@ -3,6 +3,10 @@ import { ArrowRight, MapPin, Sparkles, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { products } from '../data/products'
 import { ProductCard } from '../components/ProductCard'
+import glasses1 from '../../glasses1.jpg'
+import beanie1 from '../../beanie1.jpg'
+import rings1 from '../../rings1.jpg'
+import hoodie from '../../jacket2.jpg'
 
 const moods = ['Addis Chic', 'Ethiopian Luxe', 'Weekend Glow', 'Street Edit']
 const highlights = [
@@ -11,10 +15,17 @@ const highlights = [
   'Fast ordering and local pickup support',
 ]
 
+const heroLooks = [
+  { src: glasses1, label: 'Chrome Hearts glasses' },
+  { src: beanie1, label: 'Beanie' },
+  { src: rings1, label: 'Rings' },
+  { src: hoodie, label: 'Hoodie' },
+]
+
 export function Home() {
   return (
     <div className="space-y-10">
-      <section className="relative min-h-[78vh] overflow-hidden rounded-[2rem] border border-white/15 bg-neutral-950 shadow-[0_32px_90px_rgba(0,0,0,0.28)]">
+      <section className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-neutral-950 shadow-[0_32px_90px_rgba(0,0,0,0.28)]">
         <video
           className="absolute inset-0 h-full w-full scale-105 object-cover"
           autoPlay
@@ -25,16 +36,16 @@ export function Home() {
         >
           <source src="/ssstik.io_@_cider_brand_1785609177032.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,92,138,0.28),transparent_40%),linear-gradient(115deg,rgba(10,10,12,0.88)_0%,rgba(10,10,12,0.45)_55%,rgba(10,10,12,0.7)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/35" />
 
-        <div className="relative flex min-h-[78vh] flex-col justify-end gap-8 px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+        <div className="relative grid gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-12 lg:py-16">
           <motion.div
-            className="max-w-3xl space-y-6 text-white"
+            className="max-w-2xl space-y-6 text-white"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
-            <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.32em] text-accent">
+            <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.32em] text-white/75">
               <Sparkles className="h-4 w-4" />
               Ethiopia
             </p>
@@ -50,7 +61,7 @@ export function Home() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 rounded-2xl bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_40px_rgba(255,92,138,0.45)] transition hover:bg-[#ff4a75]"
+                className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-neutral-950 transition hover:bg-neutral-100"
               >
                 Explore the collection
                 <ArrowRight className="h-4 w-4" />
@@ -62,6 +73,29 @@ export function Home() {
                 Find the store
               </Link>
             </div>
+          </motion.div>
+
+          <motion.div
+            className="grid grid-cols-2 gap-3 sm:gap-4"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            {heroLooks.map((look) => (
+              <div
+                key={look.label}
+                className="group relative overflow-hidden rounded-[1.5rem] border border-white/20 bg-black/30 shadow-lg backdrop-blur-sm"
+              >
+                <img
+                  src={look.src}
+                  alt={look.label}
+                  className="h-44 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-56"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 py-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/90">{look.label}</p>
+                </div>
+              </div>
+            ))}
           </motion.div>
         </div>
       </section>
