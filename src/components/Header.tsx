@@ -14,7 +14,7 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-white/40 bg-white/75 backdrop-blur-2xl">
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <CiderLogo size="md" />
+          <CiderLogo size="md" showWordmark={false} />
           <span className="hidden items-center gap-1.5 rounded-full border border-neutral-200/80 bg-neutral-50/90 px-3 py-1 text-xs font-medium text-neutral-700 sm:inline-flex">
             <MapPin className="h-3.5 w-3.5 text-accent" />
             Addis Ababa

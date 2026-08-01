@@ -9,7 +9,7 @@ export function Footer() {
 
       <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 py-14 sm:px-6 lg:flex-row lg:items-start lg:justify-between lg:px-8">
         <div className="space-y-4">
-          <CiderLogo to="/" size="md" tone="light" />
+          <CiderLogo to="/" size="lg" tone="light" showWordmark={false} />
           <p className="max-w-sm text-sm leading-7 text-white/65">
             A modern fashion experience rooted in Ethiopia — standout style, personal service, and a beautiful in-store feel online.
           </p>

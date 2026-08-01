@@ -16,12 +16,12 @@ export function Home() {
     <div className="space-y-10">
       <section className="relative min-h-[78vh] overflow-hidden rounded-[2rem] border border-white/15 bg-neutral-950 shadow-[0_32px_90px_rgba(0,0,0,0.28)]">
         <video
-          className="absolute inset-0 h-full w-full object-cover scale-105"
+          className="absolute inset-0 h-full w-full scale-105 object-cover"
           autoPlay
           loop
           muted
           playsInline
-          poster="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=80"
+          preload="auto"
         >
           <source src="/ssstik.io_@_cider_brand_1785609177032.mp4" type="video/mp4" />
         </video>
